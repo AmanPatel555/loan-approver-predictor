@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4><i class="fas fa-chart-line"></i> Exploratory Data Analysis</h4>
+            </div>
+            <div class="card-body">
+                <h5>Dataset Information</h5>
+                <ul>
+                    <li><strong>Shape:</strong> {{ info.shape[0] }} rows, {{ info.shape[1] }} columns</li>
+                    <li><strong>Columns:</strong> {{ info.columns|join(', ') }}</li>
+                </ul>
+                
+                {% if target_info %}
+                <h5>Target Variable (LoanApproved) Information</h5>
+                <ul>
+                    <li><strong>Data Type:</strong> {{ target_info.dtype }}</li>
+                    <li><strong>Unique Values:</strong> {{ target_info.unique_values|join(', ') }}</li>
+                    <li><strong>Value Counts:</strong>
+                        <ul>
+                            {% for value, count in target_info.value_counts.items() %}
+                            <li>{{ value }}: {{ count }}</li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                </ul>
+                {% endif %}
+                
+                <h5>Data Types</h5>
+                <ul>
+                    {% for col, dtype in info.dtypes.items() %}
+                    <li><strong>{{ col }}:</strong> {{ dtype }}</li>
+                    {% endfor %}
+                </ul>
+                
+                <h5>Missing Values</h5>
+                <ul>
+                    {% for col, count in info.missing_values.items() %}
+                    <li><strong>{{ col }}:</strong> {{ count }} missing values</li>
+                    {% endfor %}
+                </ul>
+                
+                <h5>Statistical Summary</h5>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Statistic</th>
+                                {% for col in info.description.keys() %}
+                                <th>{{ col }}</th>
+                                {% endfor %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stat in ['mean', 'std', 'min', '25%', '50%', '75%', 'max'] %}
+                            <tr>
+                                <td><strong>{{ stat }}</strong></td>
+                                {% for col, values in info.description.items() %}
+                                <td>{{ values[stat] | round(2) if values[stat] is number else values[stat] }}</td>
+                                {% endfor %}
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                {% if plots %}
+                <h5>Visualizations</h5>
+                <div class="row">
+                    {% if 'correlation' in plots %}
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>Correlation Heatmap</h6>
+                                <img src="data:image/png;base64,{{ plots.correlation }}" class="img-fluid" alt="Correlation Heatmap">
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if 'target_dist' in plots %}
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>Target Distribution</h6>
+                                <img src="data:image/png;base64,{{ plots.target_dist }}" class="img-fluid" alt="Target Distribution">
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                {% if 'feature_dists' in plots %}
+                <h6 class="mt-4">Numerical Features Distribution</h6>
+                <div class="row">
+                    {% for col, img_data in plots.feature_dists.items() %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>Distribution of {{ col }}</h6>
+                                <img src="data:image/png;base64,{{ img_data }}" class="img-fluid" alt="Distribution of {{ col }}">
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                {% if 'categorical_dists' in plots %}
+                <h6 class="mt-4">Categorical Features Distribution</h6>
+                <div class="row">
+                    {% for col, img_data in plots.categorical_dists.items() %}
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>Distribution of {{ col }}</h6>
+                                <img src="data:image/png;base64,{{ img_data }}" class="img-fluid" alt="Distribution of {{ col }}">
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endif %}
+                
+                <div class="mt-4">
+                    <a href="{{ url_for('data_cleaning') }}" class="btn btn-primary">Proceed to Data Cleaning</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

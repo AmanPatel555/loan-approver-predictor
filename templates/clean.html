@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4><i class="fas fa-broom"></i> Data Cleaning</h4>
+            </div>
+            <div class="card-body">
+                {% if target_info %}
+                <div class="alert alert-warning">
+                    <h5>Target Variable Information</h5>
+                    <ul>
+                        <li><strong>Data Type:</strong> {{ target_info.dtype }}</li>
+                        <li><strong>Unique Values:</strong> {{ target_info.unique_values|join(', ') }}</li>
+                        <li><strong>Value Counts:</strong>
+                            <ul>
+                                {% for value, count in target_info.value_counts.items() %}
+                                <li>{{ value }}: {{ count }}</li>
+                                {% endfor %}
+                            </ul>
+                        </li>
+                    </ul>
+                    <p class="mb-0">For classification, the target variable should only contain values 0 and 1.</p>
+                </div>
+                {% endif %}
+                
+                <div class="alert alert-info">
+                    <h5><i class="fas fa-robot"></i> Automatic Cleaning</h5>
+                    <p>Our automatic cleaning will handle missing values optimally for the loan dataset:</p>
+                    <ul>
+                        <li>Fill numerical missing values with median</li>
+                        <li>Fill categorical missing values with mode</li>
+                        <li>Convert Education and SelfEmployed to numerical values</li>
+                        <li>Ensure target variable is binary (0 and 1)</li>
+                        <li>Handle outliers in numerical features</li>
+                    </ul>
+                    <form method="POST">
+                        <button type="submit" name="auto_clean" class="btn btn-success">
+                            <i class="fas fa-magic"></i> Clean Automatically
+                        </button>
+                    </form>
+                </div>
+
+                <hr>
+                
+                <h5>Manual Cleaning Options</h5>
+                <p class="text-muted">Missing Values Summary</p>
+                <ul>
+                    {% for col, count in missing_info.items() %}
+                    <li><strong>{{ col }} ({{ dtypes[col] }}):</strong> {{ count }} missing values</li>
+                    {% endfor %}
+                </ul>
+                
+                <form method="POST">
+                    <h5>Handle Missing Values</h5>
+                    {% for col in columns %}
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="strategy_{{ col }}" class="form-label">{{ col }} ({{ dtypes[col] }})</label>
+                            <select class="form-select" id="strategy_{{ col }}" name="strategy_{{ col }}">
+                                <option value="none">No action</option>
+                                {% if dtypes[col] in ['int64', 'float64'] %}
+                                <option value="mean">Fill with mean</option>
+                                <option value="median">Fill with median</option>
+                                {% endif %}
+                                <option value="mode">Fill with mode</option>
+                                <option value="drop">Drop rows with missing values</option>
+                            </select>
+                        </div>
+                        {% if dtypes[col] == 'object' %}
+                        <div class="col-md-6">
+                            <label for="encode_{{ col }}" class="form-label">Encode categorical values</label>
+                            <select class="form-select" id="encode_{{ col }}" name="encode_{{ col }}">
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                    
+                    <button type="submit" class="btn btn-primary">Apply Manual Cleaning</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

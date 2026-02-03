@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto text-center">
+        <div class="jumbotron bg-light p-5 rounded-lg m-3">
+            <h1 class="display-4 text-primary"><i class="fas fa-money-check-alt"></i> Loan Approval Predictor</h1>
+            <p class="lead">A machine learning-based tool for predicting loan approval using financial parameters</p>
+            <hr class="my-4">
+            <p>Upload your loan dataset, perform analysis, clean data, train models, and make predictions</p>
+            <a class="btn btn-primary btn-lg" href="{{ url_for('upload_file') }}" role="button">Get Started</a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-upload fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Upload Data</h5>
+                <p class="card-text">Upload your loan dataset in CSV format to begin analysis</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Exploratory Analysis</h5>
+                <p class="card-text">Explore your data with statistical summaries and visualizations</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-broom fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Data Cleaning</h5>
+                <p class="card-text">Handle missing values and prepare your data for modeling</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4 offset-md-2">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-cogs fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Train Models</h5>
+                <p class="card-text">Train Logistic Regression or Decision Tree models on your data</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                <h5 class="card-title">Predict</h5>
+                <p class="card-text">Make predictions about loan approval based on financial parameters</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

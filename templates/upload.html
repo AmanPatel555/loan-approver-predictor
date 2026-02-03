@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4><i class="fas fa-upload"></i> Upload Dataset</h4>
+            </div>
+            <div class="card-body">
+                <p>Please upload a CSV file with the following columns: ApplicantIncome, LoanAmount, CreditScore, Education, SelfEmployed, LoanApproved</p>
+                
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Select CSV File</label>
+                        <input class="form-control" type="file" id="file" name="file" accept=".csv" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload</button>
+                </form>
+                
+                {% if data_preview %}
+                <div class="mt-4">
+                    <h5>Data Preview</h5>
+                    <div class="table-responsive">
+                        {{ data_preview|safe }}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

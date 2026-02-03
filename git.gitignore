@@ -1,0 +1,6 @@
+__pycache__/
+.env
+venv/
+static/uploads/
+*.csv
+.ipynb_checkpoints/
